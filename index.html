@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>DC Classrooms 2.1</title>
+<meta name="theme-color" content="#082d68">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="dc-classrooms-logo.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="brand">
+    <img src="dc-classrooms-logo.png" alt="DC Classrooms logo">
+    <div><strong>DC Classrooms</strong><span>Class Management Systems</span></div>
+  </div>
+  <div class="header-actions">
+    <span class="privacy">🔒 Local database</span>
+    <button id="backupBtn">Backup</button><button id="restoreBtn">Restore</button>
+  </div>
+</header>
+
+<main id="app">
+  <section id="dashboardView">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">MISSION CONTROL</div>
+        <h1>Build better classrooms.</h1>
+        <p>Seating, groups, results, conduct, support requirements and rewards — organised locally on your device.</p>
+      </div>
+      <button class="primary big" id="newClassBtn">+ New Class</button>
+    </div>
+
+    <div class="quick-grid">
+      <article><span>🪑</span><b>Flexible Classroom</b><small>Move tables and pupils independently.</small></article>
+      <article><span>🛰️</span><b>Smart Grouping</b><small>Balance academics, conduct and peer dynamics.</small></article>
+      <article><span>📊</span><b>Results & Conduct</b><small>Import pupil information locally.</small></article>
+      <article><span>🚀</span><b>Smart Seating</b><small>Place support-needs pupils intelligently.</small></article>
+    </div>
+
+    <div class="section-head"><h2>My Classes</h2><span id="classCount"></span></div>
+    <div id="classCards" class="class-grid"></div>
+  </section>
+
+  <section id="classView" class="hidden">
+    <div class="class-head">
+      <button id="backBtn">← Classes</button>
+      <img src="dc-classrooms-logo.png" alt="">
+      <div><h2 id="classTitle"></h2><div id="classMeta" class="muted"></div></div>
+      <div class="grow"></div>
+      <button id="presentBtn">Presentation</button>
+    </div>
+    <nav id="tabs" class="tabs"></nav>
+    <div id="content"></div>
+  </section>
+</main>
+
+<div id="classModal" class="modal-bg hidden"><div class="modal">
+  <h2>Create class</h2>
+  <label>Class name<input id="className" placeholder="e.g. 5 Wonder"></label>
+  <label>Optional starter register<textarea id="starterRoster" placeholder="1, Aaron Tan&#10;2, Benjamin Lee"></textarea></label>
+  <div class="hint">You can also import CSV / Excel after creating the class.</div>
+  <div class="actions"><button id="cancelClass">Cancel</button><button class="primary" id="createClassBtn">Create</button></div>
+</div></div>
+
+<div id="profileModal" class="modal-bg hidden"><div class="modal wide">
+  <div class="modal-title"><div><h2 id="profileTitle">Pupil profile</h2><div id="profileSubtitle" class="muted"></div></div><button id="closeProfile">✕</button></div>
+  <div class="form-grid">
+    <label>Academic result / average<input id="pResult" type="number" min="0" max="100"></label>
+    <label>Academic Ability<select id="pAcademic"><option value="">Not set</option><option>Higher Ability</option><option>Middle Ability</option><option>Lower Ability</option></select></label>
+    <label>Conduct<select id="pConduct"><option value="">Not set</option><option>Excellent</option><option>Very Good</option><option>Good</option><option>Fair</option><option>Poor</option></select></label>
+    <label>Seat requirement<select id="pSeatNeed"><option value="">None</option><option value="nearTeacher">Near teacher</option><option value="front">Front area</option><option value="lowDistraction">Low-distraction area</option><option value="back">Back area</option></select></label>
+    <label>Behaviour profile<select id="pBehaviour"><option value="">Not set</option><option>Generally settled</option><option>Talkative</option><option>Easily distracted</option><option>Behaviour monitoring needed</option></select></label>
+    <label>Peer support role<select id="pPeerRole"><option value="">Not set</option><option>Strong peer mentor</option><option>Can support others</option><option>Needs peer support</option></select></label>
+    <label>Traits<input id="pTraits" placeholder="responsible, talkative, easily distracted"></label>
+    <label>Strengths<input id="pStrengths" placeholder="leader, helpful peer, strong in studies"></label>
+    <label>Works well with<input id="pWorksWith" placeholder="names or index numbers"></label>
+    <label>Friends<input id="pFriends" placeholder="names or index numbers"></label>
+    <label>Distracting / separate<input id="pAvoid" placeholder="names or index numbers"></label>
+    <label>Special needs / requirements<textarea id="pNeeds" placeholder="Structured classroom requirements only"></textarea></label>
+  </div>
+  <label>Private teacher notes<textarea id="pNotes" placeholder="Private notes stay local and are never used automatically by the optimiser."></textarea></label>
+  <div class="notice">Private notes are excluded from grouping and seating calculations. Only structured fields above are used.</div>
+  <div class="actions"><button id="cancelProfile">Cancel</button><button class="primary" id="saveProfile">Save profile</button></div>
+</div></div>
+
+<div id="importModal" class="modal-bg hidden"><div class="modal wide">
+  <h2>Import pupil data</h2>
+  <p class="muted">Choose a CSV/XLSX file, then map its columns. Only mapped columns are stored.</p>
+  <input id="importFile" type="file" accept=".csv,.txt,.xlsx,.xls">
+  <div id="importStatus" class="hint"></div>
+  <div id="mappingGrid" class="form-grid hidden"></div>
+  <div class="actions"><button id="cancelImport">Cancel</button><button class="primary" id="runImport" disabled>Import</button></div>
+</div></div>
+
+<div id="restoreInputWrap" class="hidden"><input id="restoreInput" type="file" accept=".json"></div>
+<div id="toast" class="toast"></div>
+
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
